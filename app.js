@@ -125,6 +125,7 @@ function bookmark(w) {
   return `<button class="icon save" aria-label="Guardar ${w.es}" aria-pressed="${bookmarks.has(w.id)}" data-id="${w.id}">${icon('bookmark',19)}</button>`
 }
 function row(w) {
+  const chapter = w.match ? `Cap. ${w.chapter} · ` : ''
   return `<div class="entry">
     <details ${showAll ? 'open' : ''}>
       <summary class="columns">
@@ -132,20 +133,28 @@ function row(w) {
         <span class="spanish">${w.es}</span><span class="topic" data-topic="${w.tags[0]}">${w.tags[0]}</span>
         <span class="page">${w.page}</span>${icon('down',18)}
       </summary>
-      <div class="extra">${example(w)}<div class="meta">Pág. ${w.page} · ${sectionName(w.section)}
+      <div class="extra">${example(w)}<div class="meta">${chapter}Pág. ${w.page} · ${sectionName(w.section)}
         ${w.tags.map(t => `<button data-tag="${t}">#${t}</button>`).join('')}</div>
       </div>
     </details>${bookmark(w)}</div>`
 }
 function note(n) {
-  return `<article><div class="meta">${sectionName(n.section)} · Pág. ${n.page}</div><h3>${n.title}</h3><p>${n.body}</p>${example(n)}</article>`
+  const chapter = n.match ? `Cap. ${n.chapter} · ` : ''
+  return `<article><div class="meta">${chapter}${sectionName(n.section)} · Pág. ${n.page}</div><h3>${n.title}</h3><p>${n.body}</p>${example(n)}</article>`
 }
-function group(chapter, items, first) {
+function group(items, total, first) {
   const grammar = view === 'gramatica'
-  const total = matches.filter(w => w.chapter === chapter).length
-  return `<section class="group">
-    <div class="heading"><span class="chapter">Capítulo ${chapter}</span>
-      <h2>${chapters[chapter-1].title}</h2><span class="total">${count(total,grammar ? 'apunte' : 'entrada')}</span>
+  const {chapter, match} = items[0]
+  const labels = {
+    primary: grammar ? 'En los apuntes' : 'Palabras y expresiones',
+    topic: 'Por tema',
+    example: 'En los ejemplos'
+  }
+  const title = match ? labels[match] : chapters[chapter-1].title
+  return `<section class="group ${match ? 'search-group' : ''}">
+    <div class="heading">
+      ${match ? '' : `<span class="chapter">Capítulo ${chapter}</span>`}
+      <h2>${title}</h2><span class="total">${count(total,grammar ? 'apunte' : 'entrada')}</span>
       ${first && !grammar ? `<label class="switch"><input id="showAll" type="checkbox" role="switch" ${showAll ? 'checked' : ''}>Mostrar ejemplos</label>` : ''}
     </div>
     ${grammar ? '<div class="notes">' + items.map(note).join('') + '</div>' :
@@ -166,15 +175,19 @@ function renderResults() {
       ${empty ? '<p>Pulsa el marcador de una palabra para repasarla aquí.</p><a href="#vocabulario">Ver vocabulario</a>' : '<button class="secondary" id="reset">Limpiar filtros</button>'}</div>`
     return
   }
-  const visible = view === 'gramatica' ? matches : matches.slice(0,limit)
+  const visibleCount = view === 'gramatica' ? matches.length : Math.min(limit, matches.length)
   const groups = new Map()
-  for (const w of visible) {
-    if (!groups.has(w.chapter)) groups.set(w.chapter, [])
-    groups.get(w.chapter).push(w)
-  }
+  matches.forEach((item, index) => {
+    const key = item.match ?? item.chapter
+    if (!groups.has(key)) groups.set(key, {items: [], total: 0})
+    const section = groups.get(key)
+    section.total++
+    if (index < visibleCount) section.items.push(item)
+  })
   const info = active ? `<div class="results">${count(matches.length,'resultado')}<button id="reset">${icon('close',16)}Limpiar filtros</button></div>` : ''
-  content.innerHTML = info + [...groups].map(([ch,items],i) => group(ch,items,i===0)).join('') +
-    (visible.length < matches.length ? `<button id="more" class="secondary">Ver más · ${format(visible.length)} de ${format(matches.length)}${icon('down',16)}</button>` : '')
+  const sections = [...groups.values()].filter(section => section.items.length)
+  content.innerHTML = info + sections.map(({items,total},i) => group(items,total,i===0)).join('') +
+    (visibleCount < matches.length ? `<button id="more" class="secondary">Ver más · ${format(visibleCount)} de ${format(matches.length)}${icon('down',16)}</button>` : '')
 }
 function setup() {
   content.innerHTML = `<div class="panel setup">

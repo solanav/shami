@@ -211,6 +211,9 @@ progress{width:100%;accent-color:var(--green);margin:12px 0 20px;height:10px}
   .heading h2{grid-area:2/1/3/3}
   .heading .switch{grid-area:1/2;justify-self:end;font-size:12px}
   .heading .total{grid-area:3/1/4/3;font-size:12px}
+  .search-group .heading h2{grid-area:1/1/2/3}
+  .search-group .heading .total{grid-area:2/1}
+  .search-group .heading .switch{grid-area:2/2}
   .chapter{font-size:12px;padding:3px 8px;justify-self:start}
   .switch input{width:30px;height:18px}
   .switch input:before{width:12px;height:12px}

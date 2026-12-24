@@ -43,6 +43,29 @@ test('Search ignores diacritics and Arabic letter elongation', () => {
   assert.ok(filter(words,{query:'sabah'}).some(w => w.es === 'buenos días'))
 })
 
+test('Direct matches from every chapter precede examples, even in saved words', () => {
+  const results = filter(words, {query:'cafe'})
+  assert.deepEqual(results.slice(0,3).map(w => w.es), ['el café','el café en grano','el café de la mañana'])
+  assert.ok(results.slice(3).every(w => w.match === 'example'))
+  const saved = new Set([results[2].id,results[3].id])
+  assert.deepEqual(filter(words, {query:'café', saved:true}, saved), results.slice(2,4))
+  for (const query of ['عَدَس','3adas','lentejas']) {
+    assert.equal(filter(words, {query})[0].es, 'las lentejas')
+  }
+})
+
+test('Spanish nouns outrank longer phrases and topic matches stay together', () => {
+  for (const noun of ['pan','té','libro']) {
+    assert.equal(filter(words, {query:noun})[0].es, 'el ' + noun)
+  }
+  const results = filter(words, {query:'comida'})
+  assert.equal(results[0].es, 'la comida')
+  const types = results.map(w => w.match)
+  assert.deepEqual(types.filter((type,i) => type !== types[i-1]), ['primary','topic','example'])
+  assert.equal(new Set(results.map(w => w.id)).size, results.length)
+  assert.deepEqual(filter(words, {query:'  '}), words)
+})
+
 test('Chapter, section, topic and bookmarks combine without changing the source deck', () => {
   const criteria = {chapter:'5', section:'5-4',tag:'Ropa',query:''}
   const items = filter(words,criteria)
