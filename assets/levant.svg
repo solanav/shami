@@ -65,40 +65,29 @@
    <path d="M0-145v-8" stroke="#765938" stroke-width="1.5"/>
    <circle cy="-150" r="2" fill="#b98537"/>
  </g>
- <!-- Golden dome, tiled drum and faceted walls of the Dome of the Rock -->
- <pattern id="tiles" width="8" height="8" patternUnits="userSpaceOnUse">
-   <rect width="8" height="8" fill="#196372"/>
-   <path d="m0 4 4-4 4 4-4 4Z" fill="#36878a" stroke="#89a99b" stroke-width=".65"/>
-   <circle cx="4" cy="4" r="1.2" fill="#e7bb67"/>
- </pattern>
+ <!-- Dome of the Rock, set back among the terraces -->
  <pattern id="arcade" width="14" height="30" patternUnits="userSpaceOnUse">
-   <path d="M2 28V12Q2 7 7 5q5 2 5 7v16" fill="#123e49" stroke="#c6d6b3" stroke-width="1.5"/>
-   <path stroke="#6f9c95" d="M7 10v17M3 16h8"/>
+   <path d="M2 28V12Q2 7 7 5q5 2 5 7v16" fill="#355751" stroke="#bcc3a5" stroke-width="1.5"/>
  </pattern>
  <g id="rock">
-   <path stroke="#987027" stroke-width="1.6" d="M0-119v18"/>
-   <circle cy="-112" r="2.5" fill="#cf8b19"/>
-   <circle cy="-107" r="3.5" fill="#ce841e"/>
-   <path fill="#b4741b" d="M2-124a4 4 0 1 0 2 5 3.5 3.5 0 0 1-2-5"/>
-   <path fill="#e6a127" d="M-46-53C-48-82-32-100 0-105 32-100 48-82 46-53Z"/>
-   <path fill="#fac751" d="M-46-53C-48-82-32-100 0-105Q-31-89-27-53Z"/>
-   <path fill="#ffdf81" d="M-41-53Q-45-90 0-105-35-88-33-53Z"/>
-   <path fill="#c37a1d" d="M0-105Q38-94 32-53H46C48-82 32-100 0-105"/>
-   <path d="M-19-53Q-22-87 0-105M-5-53Q-6-88 0-105M10-53Q13-88 0-105M24-53Q28-88 0-105M39-53Q44-93 0-105" stroke="#ad6b19" fill="none" opacity=".65"/>
-   <path fill="#225862" d="M-45-54h90v23h-90z"/>
-   <path d="M-48-53h96M-45-48h90" stroke="#f6ce69" stroke-width="2"/>
-   <path stroke="#aac4af" stroke-dasharray="5 5" stroke-width="10" d="M-42-40h85"/>
-   <path fill="#526f67" d="M-82-30l37-5h90l37 5Z"/>
-   <path fill="url(#tiles)" d="M-82-30H82V2H-82z"/>
+   <path stroke="#806c4b" stroke-width="1.8" d="M0-115v15"/>
+   <circle cy="-107" r="3" fill="#a38a58"/>
+   <path fill="#947a46" d="M2-120a4 4 0 1 0 2 5 3.5 3.5 0 0 1-2-5"/>
+   <path fill="#c6a567" d="M-46-53Q-46-97 0-104 46-97 46-53Z"/>
+   <path fill="#e1c88e" d="M-46-53Q-46-97 0-104-29-94-29-53Z"/>
+   <path fill="#a18856" d="M0-104Q27-93 27-53h19Q46-97 0-104"/>
+   <path fill="#4a726a" d="M-45-54h90v23h-90z"/>
+   <path d="M-47-53h94" stroke="#e9d8b8" stroke-width="3"/>
+   <path stroke="#abbca2" stroke-dasharray="5 5" stroke-width="10" d="M-42-42h85"/>
+   <path fill="#405e54" d="M-82-30l37-5h90l37 5Z"/>
+   <path fill="#648a80" d="M-82-30H82V2H-82z"/>
    <path fill="url(#arcade)" d="M-42-30h70V0h-70z" transform="translate(7)"/>
    <path fill="url(#arcade)" d="M0-30h56V0H0z" transform="translate(-78) scale(.76 1)"/>
    <path fill="url(#arcade)" d="M0-30h56V0H0z" transform="translate(36) scale(.76 1)"/>
-   <path fill="#0b3944" opacity=".33" d="M34-30h48V3H34z"/>
-   <path stroke="#e5c379" stroke-width="2" d="M-83-29H83M-82-2H82"/>
-   <path stroke="#78b8b2" stroke-width="2.5" d="M-80-25H80"/>
-   <path fill="#1e5460" stroke="#d6b979" stroke-width="2" d="M-14 4v-28h28V4"/>
-   <use href="#arch" transform="translate(-9 2) scale(1.8 1.22)" fill="#112d32"/>
-   <path d="M-37-29V0m71 0v-29" stroke="#e7bf6a" stroke-width="2"/>
+   <path fill="#223f3b" opacity=".26" d="M34-30h48V3H34z"/>
+   <path stroke="#d7c6a2" stroke-width="2" d="M-83-29H83M-82-2H82"/>
+   <path fill="#476e63" stroke="#ccb689" stroke-width="2" d="M-14 4v-28h28V4"/>
+   <use href="#arch" transform="translate(-9 2) scale(1.8 1.22)" fill="#223c33"/>
  </g>
  <path id="leaf" d="M0 0Q-25 5-43-15-14-16 0 0"/>
  <g id="sprig"><path d="M0 0Q-40-26-91-22" fill="none" stroke="#264e38" stroke-width="1.8"/>
@@ -126,7 +115,7 @@
 <use href="#tree" x="424" y="184"/>
 <use href="#tree" transform="translate(437 189) scale(.76 .89)"/>
 <use href="#minaret" transform="translate(226 178) scale(1.02 1.04)"/>
-<use href="#rock" transform="translate(333 171)"/>
+<use href="#rock" transform="translate(333 174) scale(.66)"/>
 <use href="#row" transform="translate(70 220) scale(.85 .93)"/>
 <use href="#house" transform="translate(193 212) scale(1.23 1.32)"/>
 <use href="#vault" transform="translate(235 218) scale(1 .99)"/>
