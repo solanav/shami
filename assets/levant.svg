@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 215">
+<defs>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+ <mask id="print"><rect width="100%" height="100%" fill="white"/><rect width="100%" height="100%" filter="url(#grain)" opacity=".46"/></mask>
+ <linearGradient id="wash" x2="0" y2="1"><stop offset=".84" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+ <mask id="fade"><rect width="100%" height="100%" fill="url(#wash)"/></mask>
+ <path id="bird" d="M0 0q6 -2 9 2 2-6 10-6-6 2-9 10Q6 1 0 0" fill="#204839"/>
+ <path id="tree" d="M0 0q-10 -16 -6 -37l6-41q11 41 7 63L4 0z" fill="#285847"/>
+ <path id="arch" d="M0 0v-10q0-5 5-8 5 3 5 8V0Z"/>
+ <g id="windows"><use href="#arch"/><use href="#arch" x="17"/><use href="#arch" x="34"/></g>
+ <!-- Limestone houses and rooftop parapets -->
+ <pattern id="stone" width="21" height="9" patternUnits="userSpaceOnUse">
+   <path d="M0 0h21M0 4.5h21M6 0v4.5m11 0V9" stroke="#a07c4a" stroke-width=".6" opacity=".48"/>
+ </pattern>
+ <pattern id="ablaq" width="10" height="9" patternUnits="userSpaceOnUse">
+   <rect width="10" height="9" fill="#efdbb4"/>
+   <rect width="10" height="3" fill="#705e48"/>
+ </pattern>
+ <g id="house">
+   <path d="M0 0v-45h43V0" fill="#e4c28e"/>
+   <path d="M43 0v-45l14 3V0" fill="#b08b61"/>
+   <path d="M0 0v-45h43V0" fill="url(#stone)"/>
+   <path d="M-1-45h45v4H-1zM6-37h30v3H6z" fill="#fbe9c7"/>
+   <path d="M6-33h7v13H6zm11 0h7v13h-7zm11 0h7v13h-7zm20 2h4v11h-4z" fill="#396151"/>
+   <path d="M5-18h31M0-15h43" stroke="#f8e6bf" stroke-width="2"/>
+   <use href="#arch" x="16" y="6" fill="#674833"/>
+ </g>
+ <g id="vault">
+   <path fill="#f4e3bf" d="M4-37a17 15 0 0 1 34 0Z"/>
+   <path fill="#d2af77" d="M24-52a17 15 0 0 1 14 15h-9q1-10-5-15"/>
+   <path fill="#f2d8ab" d="M0 0v-37h47V0"/>
+   <path fill="#af8d62" d="M47-37l11 4V0H47z"/>
+   <path fill="url(#stone)" d="M0 0v-37h47V0"/>
+   <path stroke="#fff0d3" stroke-width="3" d="M-1-36h49"/>
+   <use href="#windows" fill="#685538" transform="translate(6 -7) scale(.8 1.1)"/>
+   <circle cx="23.5" cy="-29" r="2" fill="#967344"/>
+ </g>
+ <g id="row">
+   <use href="#house" transform="scale(.68 .93)"/>
+   <use href="#vault" transform="translate(37) scale(.72 .69)"/>
+   <use href="#house" transform="translate(76) scale(.64 1.08)"/>
+   <use href="#house" transform="translate(104) scale(.93 .7)"/>
+   <use href="#vault" transform="translate(155) scale(.72 .97)"/>
+   <use href="#house" transform="translate(193) scale(.82 .8)"/>
+ </g>
+ <!-- Square stone minaret with a projecting gallery and lantern -->
+ <g id="minaret">
+   <path fill="#e5c08b" d="M-14 0v-100H6V0"/>
+   <path fill="#a5845e" d="M6 0v-100l8 3V0"/>
+   <path fill="url(#stone)" d="M-14 0v-100H6V0"/>
+   <path fill="url(#ablaq)" d="M-14-91H6v45h-20z"/>
+   <path fill="#faeac8" d="M-12-84H4v29h-16z"/>
+   <use href="#arch" fill="#4a5441" transform="translate(-10 -60) scale(.48 1)"/>
+   <use href="#arch" fill="#4a5441" transform="translate(-3 -60) scale(.48 1)"/>
+   <path stroke="#5d503b" stroke-width="2.5" d="M10-77v16M-4-38v7M-4-20v6"/>
+   <path fill="#896a46" d="M-17-102h34l-4 9h-26z"/>
+   <path fill="#f7dfb0" d="M-19-112h38v10h-38z"/>
+   <path stroke="#6b5540" stroke-width="4" stroke-dasharray="2 2" d="M-17-107h34"/>
+   <path stroke="#604d3b" stroke-width="2.5" d="M-20-112h40m-40 10h40M-15-91h30"/>
+   <path fill="#ead1a2" d="M-11-113v-21h22v21"/>
+   <path fill="#b59568" d="M5-134h6v21H5z"/>
+   <path d="M-12-134a12 13 0 0 1 24 0Z" fill="#366753"/>
+   <path d="M-13-134h26" stroke="#6c563d" stroke-width="3"/>
+   <path fill="#344c3e" d="M-8-113v-12q2-6 4 0v12zm7 0v-12q2-6 4 0v12zm8 0v-12q1-6 2 0v12z"/>
+   <path d="M0-145v-8" stroke="#765938" stroke-width="1.5"/>
+   <circle cy="-150" r="2" fill="#b98537"/>
+ </g>
+ <!-- Golden dome, tiled drum and faceted walls of the Dome of the Rock -->
+ <pattern id="tiles" width="8" height="8" patternUnits="userSpaceOnUse">
+   <rect width="8" height="8" fill="#196372"/>
+   <path d="m0 4 4-4 4 4-4 4Z" fill="#36878a" stroke="#89a99b" stroke-width=".65"/>
+   <circle cx="4" cy="4" r="1.2" fill="#e7bb67"/>
+ </pattern>
+ <pattern id="arcade" width="14" height="30" patternUnits="userSpaceOnUse">
+   <path d="M2 28V12Q2 7 7 5q5 2 5 7v16" fill="#123e49" stroke="#c6d6b3" stroke-width="1.5"/>
+   <path stroke="#6f9c95" d="M7 10v17M3 16h8"/>
+ </pattern>
+ <g id="rock">
+   <path stroke="#987027" stroke-width="1.6" d="M0-119v18"/>
+   <circle cy="-112" r="2.5" fill="#cf8b19"/>
+   <circle cy="-107" r="3.5" fill="#ce841e"/>
+   <path fill="#b4741b" d="M2-124a4 4 0 1 0 2 5 3.5 3.5 0 0 1-2-5"/>
+   <path fill="#e6a127" d="M-46-53C-48-82-32-100 0-105 32-100 48-82 46-53Z"/>
+   <path fill="#fac751" d="M-46-53C-48-82-32-100 0-105Q-31-89-27-53Z"/>
+   <path fill="#ffdf81" d="M-41-53Q-45-90 0-105-35-88-33-53Z"/>
+   <path fill="#c37a1d" d="M0-105Q38-94 32-53H46C48-82 32-100 0-105"/>
+   <path d="M-19-53Q-22-87 0-105M-5-53Q-6-88 0-105M10-53Q13-88 0-105M24-53Q28-88 0-105M39-53Q44-93 0-105" stroke="#ad6b19" fill="none" opacity=".65"/>
+   <path fill="#225862" d="M-45-54h90v23h-90z"/>
+   <path d="M-48-53h96M-45-48h90" stroke="#f6ce69" stroke-width="2"/>
+   <path stroke="#aac4af" stroke-dasharray="5 5" stroke-width="10" d="M-42-40h85"/>
+   <path fill="#526f67" d="M-82-30l37-5h90l37 5Z"/>
+   <path fill="url(#tiles)" d="M-82-30H82V2H-82z"/>
+   <path fill="url(#arcade)" d="M-42-30h70V0h-70z" transform="translate(7)"/>
+   <path fill="url(#arcade)" d="M0-30h56V0H0z" transform="translate(-78) scale(.76 1)"/>
+   <path fill="url(#arcade)" d="M0-30h56V0H0z" transform="translate(36) scale(.76 1)"/>
+   <path fill="#0b3944" opacity=".33" d="M34-30h48V3H34z"/>
+   <path stroke="#e5c379" stroke-width="2" d="M-83-29H83M-82-2H82"/>
+   <path stroke="#78b8b2" stroke-width="2.5" d="M-80-25H80"/>
+   <path fill="#1e5460" stroke="#d6b979" stroke-width="2" d="M-14 4v-28h28V4"/>
+   <use href="#arch" transform="translate(-9 2) scale(1.8 1.22)" fill="#112d32"/>
+   <path d="M-37-29V0m71 0v-29" stroke="#e7bf6a" stroke-width="2"/>
+ </g>
+ <path id="leaf" d="M0 0Q-25 5-43-15-14-16 0 0"/>
+ <g id="sprig"><path d="M0 0Q-40-26-91-22" fill="none" stroke="#264e38" stroke-width="1.8"/>
+ <use href="#leaf" transform="translate(-23 -12) rotate(39)"/><use href="#leaf" transform="translate(-26 -13) rotate(-44) scale(1.2)"/>
+ <use href="#leaf" transform="translate(-57 -21) rotate(22) scale(.94)"/><use href="#leaf" transform="translate(-57 -21) rotate(-53)"/>
+ <use href="#leaf" transform="translate(-80 -22) rotate(-20)"/>
+ <ellipse cx="-40" cy="-19" rx="5" ry="7" fill="#232e26"/><ellipse cx="-47" cy="-11" rx="4" ry="6" fill="#384130"/></g>
+</defs>
+<g mask="url(#print)"><g mask="url(#fade)">
+<circle cx="426" cy="89" r="62" fill="#da5440"/>
+<g fill="#e1cfad"><path d="M3 167l67-16 61-30 14 2 41-14 40-24 13 3 18-7 50 30 88 41v48H14z"/>
+<path d="M286 166l106-41 24 2 50-28 25-2 42-19 47 35 44 26v63H277z"/></g>
+<path fill="#abbca2" d="M36 189l66-20 27-16 18-1 48-20 16 1 20-9 39 5 36-14 11 2 39-12 33 8 20 13 26 5 27 17 95-35 89 53v39H33z"/>
+<path fill="#759b81" d="M20 194l71-15 61-29 34-4 23-10 48 10 54 13 43-7 38-9 30-12 20 1 33-14 24 1 58 16 69 14v68H17z"/>
+<g opacity=".65">
+ <use href="#row" transform="translate(97 156) scale(.58 .43)"/>
+ <use href="#row" transform="translate(199 145) scale(.45 .58)"/>
+ <use href="#row" transform="translate(377 153) scale(.63 .54)"/>
+</g>
+<use href="#minaret" transform="translate(153 178) scale(.51 .62)"/>
+<use href="#minaret" transform="translate(452 161) scale(.6 .59)"/>
+<use href="#tree" x="193" y="170"/>
+<use href="#tree" transform="translate(177 169) scale(.8 .76)"/>
+<use href="#row" transform="translate(67 190) scale(.66 .86)"/>
+<use href="#tree" x="424" y="184"/>
+<use href="#tree" transform="translate(437 189) scale(.76 .89)"/>
+<use href="#minaret" transform="translate(226 178) scale(1.02 1.04)"/>
+<use href="#rock" transform="translate(333 171)"/>
+<use href="#row" transform="translate(70 220) scale(.85 .93)"/>
+<use href="#house" transform="translate(193 212) scale(1.23 1.32)"/>
+<use href="#vault" transform="translate(235 218) scale(1 .99)"/>
+<use href="#row" transform="translate(372 214) scale(.88 .91)"/>
+<use href="#house" transform="translate(463 206) scale(1.3 1.62)"/>
+<path fill="url(#ablaq)" d="M269 202v-28h115v28Z"/>
+<path fill="#f7dca8" d="M265 174h123v4H265z"/>
+<g fill="#4a5140">
+ <use href="#windows" transform="translate(274 200) scale(1.06)"/>
+ <use href="#windows" transform="translate(331 200) scale(1.06)"/>
+</g>
+<use href="#tree" transform="translate(132 213) scale(.85 .81)"/><use href="#tree" transform="translate(522 198) scale(1.3 1.24)"/>
+<path fill="#285340" d="M27 203q1-18 25-17 1-19 25-12 8-9 18-1 23-6 28 16 24-10 26 15 38-10 51 9H29zm117 6q14-32 31-21 16-23 39-8 14-8 26 13 26-11 38 23H151zm197 4q12-19 33-15 9-17 29-8 14-24 37-6 21-5 30 19 21-34 51-16 18-39 49-18 48-40 70 28v21z"/>
+<g fill="#25543b">
+<path d="M619 212Q553 90 481 60M577 151Q562 104 577 48M556 121Q526 98 488 96" stroke="#2b533a" stroke-width="4" fill="none"/>
+<use href="#sprig" transform="translate(527 88) rotate(18) scale(.77)"/>
+<use href="#sprig" transform="translate(577 130) rotate(81) scale(1.04)" fill="#476e46"/>
+<use href="#sprig" transform="translate(547 115) rotate(-1) scale(.73)"/>
+<use href="#sprig" transform="translate(610 197) rotate(90) scale(.9)"/>
+<use href="#sprig" transform="translate(610 192) rotate(2) scale(.96)" fill="#54704b"/>
+</g></g></g>
+<use href="#bird" transform="translate(106 91) rotate(-14) scale(.68)"/><use href="#bird" transform="translate(132 74) rotate(8) scale(.85)"/><use href="#bird" transform="translate(187 47) scale(.58)"/>
+<use href="#bird" transform="translate(340 36) rotate(-6) scale(.73)"/><use href="#bird" transform="translate(359 48) rotate(12) scale(.55)"/>
+</svg>
