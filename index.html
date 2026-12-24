@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Estudia árabe levantino en español con vocabulario, gramática y tarjetas de repaso por capítulos de Syrian Colloquial Arabic.">
+  <title>Shami · Árabe levantino</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <a class="brand" href="#vocabulario"><img src="assets/mark.svg" width="38" height="38" alt="">Shami</a>
+      <nav aria-label="Estudio"></nav>
+      <div class="tools">
+        <a id="saved" href="#guardadas"></a>
+        <button id="info" class="icon" aria-label="Guía de transcripción y créditos" title="Guía de transcripción y créditos"></button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><div class="eyebrow">Árabe levantino</div><h1>Vocabulario</h1><p id="subtitle"></p></div>
+      <img src="assets/damascus.svg" alt="" width="650" height="215">
+    </section>
+    <div id="filters"></div>
+    <div id="content" aria-live="polite"><p>Cargando…</p></div>
+    <noscript>Activa JavaScript para consultar las palabras y practicar.</noscript>
+  </main>
+  <footer class="container">Guía de estudio independiente de <i>Syrian Colloquial Arabic</i> <button id="about">Acerca de Shami</button></footer>
+  <dialog aria-labelledby="guide">
+    <form method="dialog"><button class="icon" aria-label="Cerrar">×</button></form>
+    <h2 id="guide">Cómo leer la transcripción</h2>
+    <p>La transcripción indica cómo suena la expresión. Conservamos formas sirias del curso. La pronunciación puede variar dentro del Levante.</p>
+    <dl>
+      <dt>3</dt><dd>Representa la letra ع, como en <b>3adas</b> (lentejas).</dd>
+      <dt>'</dt><dd>Un breve cierre de la garganta. En <b>'ahwe</b> (café) corresponde a ق. También verás <b>q</b> cuando se mantiene ese sonido.</dd>
+      <dt>ā ē ī ō ū</dt><dd>La raya alarga la vocal. Una consonante repetida se mantiene más tiempo.</dd>
+      <dt>ḥ · ṣ ṭ ḍ ẓ</dt><dd>La ḥ se articula en la garganta. Los otros puntos marcan consonantes enfáticas.</dd>
+      <dt>sh kh gh</dt><dd>Representan ش, خ y غ, respectivamente.</dd>
+    </dl>
+    <p>Para buscar puedes omitir tildes y marcas de pronunciación. Pulsa una fila para ver su ejemplo, sección y página impresa.</p>
+    <h3>Sobre Shami</h3>
+    <p>Complemento independiente en español de <i>Syrian Colloquial Arabic: A Functional Course</i>, de Mary-Jane Liddicoat, Richard Lennane e Iman Abdul Rahim (3.ª edición, 2008). Los ejemplos y apuntes son materiales de estudio y pueden contener errores.</p>
+    <p>Las palabras guardadas se quedan en este navegador. <a href="https://github.com/solanav/shami/issues">Proponer una corrección en GitHub</a></p>
+  </dialog>
+</body>
+</html>
